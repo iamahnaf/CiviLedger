@@ -2,8 +2,9 @@
 
 > [!NOTE]
 > **Achievements**
-> - Finalist, Blockchain Olympiad 2026
 > - Merit Award Winner, Bangladesh ICT Innovation Award 2026
+> - Finalist, Blockchain Olympiad Bangladesh 2026
+
 
 CiviLedger is a prototype for cross-institutional verification of citizen credentials. Identity, education, and transport authorities issue credentials; citizens choose what to share; and verifiers check authenticity and current status without contacting the issuing office.
 
