@@ -1,5 +1,8 @@
 # CiviLedger
 
+- **Finalist, Blockchain Olympiad 2026**
+- **Merit Award Winner, Bangladesh ICT Innovation Award 2026**
+
 CiviLedger is a prototype for cross-institutional verification of citizen credentials. Identity, education, and transport authorities issue credentials; citizens choose what to share; and verifiers check authenticity and current status without contacting the issuing office.
 
 The design keeps full credential payloads and personally identifiable information (PII) off-chain in PostgreSQL. The blockchain stores anchors and trust metadata, including payload hashes, issuer and credential-type information, lifecycle status, consent records, verifier receipts, and governance events. The repository is a competition prototype, not a production identity system.
@@ -62,128 +65,6 @@ Before using real institutions or citizen data, address the current prototype li
 - This prototype does not implement Besu/IBFT, legacy database adapters, or zero-knowledge proofs.
 
 Do not use the bundled demo accounts, local keys, or current deployment defaults for real credentials. See [deployment guidance](docs/06_DEPLOYMENT.md) for the documented deployment topology and its limitations.
-
-## Requirements
-
-- Node.js 18 or newer and npm
-- PostgreSQL 16 recommended (the Sequelize models use PostgreSQL-specific JSONB and array types)
-- MetaMask for the citizen wallet flow
-- Docker Compose is optional and can start the local PostgreSQL service
-
-## Local Development
-
-Run the following from the repository root unless a step says otherwise.
-
-### 1. Install dependencies
-
-```powershell
-cd contracts
-npm install
-cd ../backend
-npm install
-cd ../frontend
-npm install
-cd ..
-```
-
-### 2. Start PostgreSQL
-
-Use a local PostgreSQL installation, or start the repository's PostgreSQL-only Compose service:
-
-```powershell
-docker compose up -d postgres
-```
-
-The Compose defaults are database `civiledger`, user `postgres`, and password `postgres`. These are for local development only.
-
-### 3. Configure local environment files
-
-In PowerShell:
-
-```powershell
-Copy-Item backend/.env.example backend/.env
-Copy-Item frontend/.env.example frontend/.env
-```
-
-Check `backend/.env` and set the PostgreSQL connection values. Set `JWT_SECRET` to a long random development value. For a local Hardhat node, either provide the four local test keys printed by Hardhat in the corresponding backend key variables, or set `DERIVE_LOCAL_KEYS=true`. That option derives publicly known Hardhat test keys and must only be used with a local test chain.
-
-The frontend defaults to the local API at `http://localhost:4000`. The local chain settings use RPC `http://127.0.0.1:8545` and chain ID `31337`.
-
-### 4. Start and deploy the local blockchain
-
-In a terminal, start the Hardhat node and keep it running:
-
-```powershell
-cd contracts
-npm run node
-```
-
-In another terminal, deploy the contracts:
-
-```powershell
-cd contracts
-npm run deploy:local
-```
-
-Deployment generates `contracts/deployments/localhost.json` and synchronizes the contract ABIs for the backend. On a fresh local chain, register the demo issuers and grant the demo oversight role once:
-
-```powershell
-npm run seed:local
-```
-
-Run this command from `contracts/`. The demo seed script is for a fresh local chain, not a live network.
-
-### 5. Migrate and start the backend
-
-```powershell
-cd backend
-npm run migrate
-npm run dev
-```
-
-The API listens at `http://localhost:4000`; `GET /health` is the basic health check. Backend seeders are available through `npm run seed`, but use them only for local demo data.
-
-### 6. Start the frontend
-
-In another terminal:
-
-```powershell
-cd frontend
-npm run dev
-```
-
-Open `http://localhost:5173`.
-
-### 7. Configure MetaMask for local testing
-
-Add a network with the following settings:
-
-| Setting | Value |
-| --- | --- |
-| Network name | Hardhat Local |
-| RPC URL | `http://127.0.0.1:8545` |
-| Chain ID | `31337` |
-| Currency symbol | `ETH` |
-
-Import a test account from the local Hardhat node only if needed. Never use Hardhat test keys with a public network or real funds.
-
-## Useful Commands
-
-Run workspace commands from the corresponding directory.
-
-| Workspace | Command | Purpose |
-| --- | --- | --- |
-| Contracts | `npm test` | Run the Hardhat contract tests |
-| Contracts | `npm run compile` | Compile Solidity contracts |
-| Contracts | `npm run deploy:local` | Deploy to the running local Hardhat node |
-| Contracts | `npm run seed:local` | Register demo issuers on a fresh local chain |
-| Backend | `npm run migrate` | Apply Sequelize migrations |
-| Backend | `npm run dev` | Start the API with nodemon |
-| Backend | `npm run seed` | Apply backend demo seeders; local development only |
-| Frontend | `npm run build` | Type-check and create a production build |
-| Frontend | `npm run lint` | Run ESLint (requires ESLint to be installed/configured) |
-
-There is currently no backend test script. Validate backend changes against a local PostgreSQL instance and the local chain.
 
 ## Project Documentation
 
